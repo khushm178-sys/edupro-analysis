@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+import os
 
 # ── Page Config ───────────────────────────────────────────────────────
 st.set_page_config(page_title='EduPro Dashboard', page_icon='📚', layout='wide')
@@ -11,7 +12,7 @@ st.markdown('---')
 # ── Load Data ─────────────────────────────────────────────────────────
 @st.cache_data
 def load_data():
-    FILE = r'C:\Users\khush\OneDrive\Desktop\edupro_project\EduPro_Online_Platform.xlsx'
+    FILE = 'EduPro_Online_Platform.xlsx' if os.path.exists('EduPro_Online_Platform.xlsx') else r'C:\Users\khush\OneDrive\Desktop\edupro_project\EduPro_Online_Platform.xlsx'
     users        = pd.read_excel(FILE, sheet_name='Users')
     courses      = pd.read_excel(FILE, sheet_name='Courses')
     transactions = pd.read_excel(FILE, sheet_name='Transactions')
